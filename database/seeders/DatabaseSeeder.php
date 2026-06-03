@@ -2,24 +2,16 @@
 
 namespace Database\Seeders;
 
-use App\Models\Notes;
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-         User::factory(10)->create();
-
-        Notes::create([
-            'title' => 'belajar laravel',
-            'desc' => 'hari ini kita sedang belajar laravel bersama ka taufik',
-            'user_id' => 1,
+        $this->call([
+            RolePermissionSeeder::class,
+            AdminUserSeeder::class,
+            MasterDataSeeder::class,
         ]);
     }
 }
